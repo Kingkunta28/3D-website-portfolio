@@ -101,7 +101,7 @@
     if (!target) return;
     target.innerHTML = "";
     d.skills.forEach((skill, index) => {
-      const card = create("article", "skill-card");
+      const card = create("article", "skill-card motion-card");
       card.style.setProperty("--level", `${skill.level}%`);
       card.append(create("span", "skill-index", String(index + 1).padStart(2, "0")));
       card.append(create("h3", "", skill.name));
@@ -113,12 +113,26 @@
     });
   }
 
+  function renderServices() {
+    const target = document.querySelector("[data-services]");
+    if (!target) return;
+    target.innerHTML = "";
+    d.services.forEach((service) => {
+      const card = create("article", "service-card motion-card");
+      const label = create("span", "service-tag", service.tag);
+      const title = create("h3", "", service.title);
+      const desc = create("p", "", service.description);
+      card.append(label, title, desc);
+      target.append(card);
+    });
+  }
+
   function renderProjects() {
     const target = document.querySelector("[data-projects]");
     if (!target) return;
     target.innerHTML = "";
     d.projects.forEach((project, index) => {
-      const card = create("article", "project-card");
+      const card = create("article", "project-card motion-card");
       const visual = create("div", `project-visual visual-${(index % 3) + 1}`);
       const content = create("div", "project-content");
       content.append(create("span", "", `${d.chapters[3].label} / ${String(index + 1).padStart(2, "0")}`));
@@ -236,6 +250,7 @@
     renderSections();
     renderAbout();
     renderTimeline();
+    renderServices();
     renderSkills();
     renderProjects();
     renderContact();

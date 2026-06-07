@@ -48,7 +48,7 @@
       });
     });
 
-    gsap.utils.toArray(".story-card, .timeline-item, .skill-card").forEach((item) => {
+    gsap.utils.toArray(".story-card, .timeline-item").forEach((item) => {
       gsap.from(item, {
         autoAlpha: 0,
         y: 42,
@@ -69,6 +69,83 @@
         }
       );
     });
+
+    gsap.utils.toArray(".card-grid, .project-track").forEach((group) => {
+      const cards = group.querySelectorAll(".motion-card, .skill-card, .project-card");
+      if (!cards.length) return;
+      gsap.from(cards, {
+        autoAlpha: 0,
+        y: 52,
+        duration: 0.95,
+        ease: "power4.out",
+        stagger: 0.14,
+        scrollTrigger: {
+          trigger: group,
+          start: "top 84%"
+        }
+      });
+    });
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) {
+      gsap.utils.toArray(".motion-card, .project-card, .skill-card").forEach((card) => {
+        const state = { x: 0, y: 0, rotationX: 0, rotationY: 0 };
+        let frameId = null;
+
+        function clamp(value, min, max) {
+          return Math.min(max, Math.max(min, value));
+        }
+
+        function updateCard() {
+          gsap.set(card, {
+            x: state.x,
+            y: state.y,
+            rotationX: state.rotationX,
+            rotationY: state.rotationY,
+            transformPerspective: 1400,
+            transformOrigin: "center center"
+          });
+          frameId = requestAnimationFrame(updateCard);
+        }
+
+        card.addEventListener("pointerenter", () => {
+          card.style.willChange = "transform, filter";
+          if (!frameId) frameId = requestAnimationFrame(updateCard);
+        });
+
+        card.addEventListener("pointermove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const px = (event.clientX - rect.left) / rect.width;
+          const py = (event.clientY - rect.top) / rect.height;
+          state.x = (px - 0.5) * 12;
+          state.y = (py - 0.5) * 7;
+          state.rotationY = clamp((px - 0.5) * 14, -12, 12);
+          state.rotationX = clamp((0.5 - py) * 10, -8, 8);
+        });
+
+        card.addEventListener("pointerleave", () => {
+          cancelAnimationFrame(frameId);
+          frameId = null;
+          gsap.to(state, {
+            x: 0,
+            y: 0,
+            rotationX: 0,
+            rotationY: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            onUpdate: () => {
+              gsap.set(card, {
+                x: state.x,
+                y: state.y,
+                rotationX: state.rotationX,
+                rotationY: state.rotationY,
+                transformPerspective: 1400,
+                transformOrigin: "center center"
+              });
+            }
+          });
+        });
+      });
+    }
 
     const track = document.querySelector("[data-projects]");
     if (track) {

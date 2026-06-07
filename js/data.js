@@ -24,6 +24,24 @@ const developer = {
     { name: "Three.js", level: 60 }
   ],
 
+  services: [
+    {
+      title: "Launch-ready product motion",
+      description: "Craft premium UI interactions that feel like modern hardware product stories.",
+      tag: "Cinematic launch"
+    },
+    {
+      title: "Glassmorphism interface systems",
+      description: "Build layered, immersive card layouts with depth, blur, and soft neon accents.",
+      tag: "Luxury UI"
+    },
+    {
+      title: "Performance-first animation",
+      description: "Use GSAP-driven motion built for 60fps and polished, intentional experience.",
+      tag: "Optimized motion"
+    }
+  ],
+
   projects: [
     {
       name: "Cinematic Portfolio",
@@ -76,6 +94,11 @@ const developer = {
     timeline: {
       kicker: "Chapter 02 - Learning",
       title: "A focused evolution through code, motion, and 3D."
+    },
+    services: {
+      kicker: "Chapter 02.5 - Strategy",
+      title: "Services built like product experiences, not features.",
+      note: "Each service is designed to feel premium, cinematic, and intentional." 
     },
     skills: {
       kicker: "Chapter 03 - Building",

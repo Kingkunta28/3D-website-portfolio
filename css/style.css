@@ -319,6 +319,254 @@ textarea {
   to { transform: translateY(240%); }
 }
 
+.services-layout,
+.skills-grid,
+.project-track {
+  max-width: var(--max);
+  margin-inline: auto;
+}
+
+.card-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-top: 2.4rem;
+}
+
+.services-grid {
+  padding-top: 1.4rem;
+}
+
+.skills-grid {
+  display: grid;
+  gap: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 2rem;
+}
+
+.project-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.6rem;
+  padding: 2rem 0 4rem;
+  overflow: visible;
+}
+
+.project-card,
+.skill-card,
+.service-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 18rem;
+  padding: 2rem;
+  border-radius: 1.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(24px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 28px 90px rgba(0, 0, 0, 0.2);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
+  cursor: default;
+  will-change: transform, opacity;
+}
+
+.motion-card {
+  cursor: pointer;
+}
+
+.project-card:hover,
+.skill-card:hover,
+.service-card:hover {
+  transform: translate3d(0, -8px, 0) scale(1.01);
+  box-shadow: 0 35px 130px rgba(0, 0, 0, 0.28);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.project-card::before,
+.skill-card::before,
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(circle at top left, rgba(125, 199, 255, 0.16), transparent 26%),
+              radial-gradient(circle at bottom right, rgba(255, 157, 181, 0.12), transparent 22%);
+  opacity: 0.9;
+}
+
+.project-card::after,
+.skill-card::after,
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 18%, rgba(255, 255, 255, 0.03) 82%, rgba(255, 255, 255, 0.18) 100%);
+  opacity: 0;
+  transform: translateX(-100%) skewX(-18deg);
+}
+
+.project-card:hover::after,
+.skill-card:hover::after,
+.service-card:hover::after {
+  animation: lightSweep 1.4s ease-out forwards;
+}
+
+@keyframes lightSweep {
+  from {
+    opacity: 0;
+    transform: translateX(-100%) skewX(-18deg);
+  }
+  to {
+    opacity: 0.28;
+    transform: translateX(120%) skewX(-18deg);
+  }
+}
+
+.service-card {
+  display: grid;
+  gap: 1rem;
+  min-height: 18rem;
+}
+
+.service-tag {
+  display: inline-flex;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(125, 199, 255, 0.16);
+  color: var(--mint);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  align-self: start;
+}
+
+.service-card h3,
+.skill-card h3,
+.project-card h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  line-height: 1.1;
+}
+
+.service-card p,
+.project-content p {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.75;
+}
+
+.project-card {
+  min-width: clamp(280px, 36vw, 420px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.project-visual {
+  position: relative;
+  min-height: 12rem;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: linear-gradient(150deg, rgba(125, 199, 255, 0.18), rgba(96, 137, 255, 0.08));
+  box-shadow: inset 0 0 80px rgba(255,255,255,0.04);
+}
+
+.project-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.35), transparent 24%);
+  opacity: 0.9;
+}
+
+.project-content {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.4rem;
+}
+
+.project-content span {
+  color: var(--muted);
+  font-size: 0.84rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tech-list span {
+  display: inline-flex;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.skill-card {
+  display: grid;
+  gap: 1.35rem;
+  min-height: 16rem;
+}
+
+.skill-index {
+  font-size: 0.78rem;
+  color: var(--mint);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.skill-card strong {
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.skill-rail {
+  width: 100%;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.skill-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(125,199,255,0.95), rgba(255,157,181,0.75));
+}
+
+@media (max-width: 780px) {
+  .project-track {
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .project-card {
+    min-width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover,
+  .skill-card:hover,
+  .service-card:hover {
+    transform: none;
+  }
+
+  .project-card::after,
+  .skill-card::after,
+  .service-card::after {
+    animation: none;
+  }
+}
+
 .about,
 .timeline-section,
 .skills,
@@ -346,8 +594,6 @@ textarea {
 }
 
 .story-card,
-.skill-card,
-.project-card,
 .contact-panel {
   border: 1px solid var(--line);
   border-radius: 8px;
